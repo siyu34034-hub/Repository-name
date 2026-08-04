@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>成交人格研究所｜業務人格測驗</title>
+  <meta name="description" content="3 分鐘測出你的成交人格、業務優勢與成長盲點。" />
+  <style>
+    :root{
+      --bg:#f3f7fb;--card:#fff;--navy:#082a52;--navy2:#0d3766;--teal:#14b8a6;
+      --cyan:#43d7c5;--orange:#ffab5c;--ink:#16243a;--muted:#66758b;--line:#dfe7f0;
+      --shadow:0 18px 45px rgba(8,42,82,.12);--radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f8fbfe 0%,var(--bg) 100%)}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    .shell{max-width:1180px;margin:0 auto;padding:0 24px}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(223,231,240,.9)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;font-size:24px;letter-spacing:-.02em}.brand span{color:var(--teal)}
+    .brand-en{font-size:13px;color:var(--muted);font-weight:700}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .ghost,.primary{border:0;border-radius:999px;padding:12px 18px;font-weight:800}
+    .ghost{background:#eef4f9;color:var(--navy)}
+    .primary{background:linear-gradient(135deg,var(--teal),#1f9fd0);color:white;box-shadow:0 10px 24px rgba(20,184,166,.25)}
+    main{padding:34px 0 60px}
+    .view{display:none}.view.active{display:block}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+    .hero-copy{padding:48px 8px 40px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;background:#e7f7f5;color:#0a7e75;font-size:13px;font-weight:900}
+    h1{font-size:clamp(40px,6vw,72px);line-height:1.03;margin:18px 0 18px;letter-spacing:-.05em;color:var(--navy)}
+    h1 span{background:linear-gradient(90deg,var(--teal),#2c8ccf);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:650px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn-lg{padding:15px 24px;border-radius:14px;border:0;font-weight:900;font-size:16px}
+    .btn-dark{background:var(--navy);color:#fff}.btn-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+    .micro{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:14px}.micro b{color:var(--ink)}
+    .dashboard{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--navy),#0b315d 68%,#0a5a6c);border-radius:32px;padding:30px;color:white;box-shadow:var(--shadow);min-height:470px}
+    .dashboard:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-70px;top:-80px;background:rgba(31,178,190,.28)}
+    .dashboard:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:60px;bottom:-110px;background:rgba(255,171,92,.16)}
+    .dash-inner{position:relative;z-index:2}
+    .dash-tag{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:13px;font-weight:900}
+    .dash-title{font-size:28px;font-weight:900;margin:20px 0 26px}.score{display:flex;align-items:end;gap:7px;margin-bottom:24px}.score strong{font-size:62px;line-height:.9}.score span{font-weight:800;color:#d8e6f5}
+    .metric{margin:17px 0}.metric-top{display:flex;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:8px}.bar{height:9px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),#91e7c9,var(--orange));animation:grow 1.3s ease both}
+    @keyframes grow{from{width:0}}
+    .dash-note{margin-top:26px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.07);font-size:14px;line-height:1.6;color:#dfeaf5}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .feature{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 26px rgba(8,42,82,.06)}
+    .feature .icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#eaf8f6;font-size:22px}.feature h3{margin:14px 0 8px}.feature p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+    .quiz-wrap{max-width:830px;margin:10px auto}
+    .quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.quiz-top strong{font-size:14px;color:var(--navy)}.progress{height:10px;border-radius:999px;background:#e8eef5;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#2a92ce);transition:.35s}
+    .question-card{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow)}
+    .q-kicker{color:var(--teal);font-weight:900;font-size:13px}.question-card h2{font-size:30px;line-height:1.4;margin:12px 0 24px;color:var(--navy)}
+    .options{display:grid;gap:12px}.option{width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#fbfdff;color:var(--ink);font-weight:750;transition:.2s}.option:hover{border-color:var(--teal);transform:translateY(-1px);background:#f0fbf9}.option.selected{border-color:var(--teal);background:#eafaf7;box-shadow:0 0 0 3px rgba(20,184,166,.1)}
+    .quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.quiz-actions button{border:0;border-radius:14px;padding:13px 20px;font-weight:900}.back{background:#edf3f8;color:var(--navy)}.next{background:var(--navy);color:white;margin-left:auto}.next:disabled{opacity:.45;cursor:not-allowed}
+    .result-head{background:linear-gradient(135deg,var(--navy),#0a4765);color:white;border-radius:30px;padding:34px;display:grid;grid-template-columns:1fr .9fr;gap:24px;box-shadow:var(--shadow)}
+    .result-badge{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:900;font-size:13px}.result-code{font-size:18px;color:#9ce8de;font-weight:900;margin-top:20px}.result-name{font-size:42px;font-weight:950;margin:6px 0 10px}.result-desc{color:#dbe8f4;line-height:1.8}
+    .chart-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px;display:grid;place-items:center}canvas{max-width:100%;height:auto}
+    .result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}.result-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}.result-card h3{margin:0 0 12px;color:var(--navy)}.result-card p,.result-card li{color:var(--muted);line-height:1.7}.result-card ul{margin:0;padding-left:20px}
+    .share-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.share-row button,.share-row a{border:0;text-decoration:none;padding:13px 18px;border-radius:14px;font-weight:900}.share-line{background:#06c755;color:white}.restart{background:#eaf0f6;color:var(--navy)}
+    footer{text-align:center;color:#8290a4;font-size:13px;padding:38px 0}
+    @media(max-width:900px){.hero,.result-head{grid-template-columns:1fr}.dashboard{min-height:auto}.features{grid-template-columns:1fr}.hero-copy{padding-top:20px}.result-grid{grid-template-columns:1fr}.nav-right .ghost{display:none}}
+    @media(max-width:560px){.shell{padding:0 14px}.nav{height:64px}.brand{font-size:20px}.brand-en{display:none}.hero-copy{padding:18px 2px 24px}.lead{font-size:16px}.dashboard{padding:24px 20px;border-radius:24px}.question-card{padding:24px 18px;border-radius:22px}.question-card h2{font-size:24px}.result-name{font-size:34px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="shell nav">
+    <div><div class="brand">成交<span>人格研究所</span></div><div class="brand-en">Sales Personality Lab</div></div>
+    <div class="nav-right"><button class="ghost" onclick="showHome()">首頁</button><button class="primary" onclick="startQuiz()">開始測驗</button></div>
+  </div>
+</header>
+<main class="shell">
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">全台業務專屬人格測驗</span>
+        <h1>看懂你的<br><span>成交風格</span></h1>
+        <p class="lead">不是測你健不健談，而是分析你如何建立信任、洞察需求、推進決策與完成成交。約 3 分鐘，找出最適合你的業務打法。</p>
+        <div class="actions"><button class="btn-lg btn-dark" onclick="startQuiz()">立即開始測驗</button><button class="btn-lg btn-light" onclick="document.getElementById('how').scrollIntoView()">查看測驗內容</button></div>
+        <div class="micro"><span><b>16</b> 題情境題</span><span><b>6</b> 大成交能力</span><span><b>16</b> 種成交人格</span></div>
+      </div>
+      <div class="dashboard">
+        <div class="dash-inner">
+          <span class="dash-tag">成交能力快照</span>
+          <div class="dash-title">你的業務戰力儀表板</div>
+          <div class="score"><strong>86</strong><span>/ 100 綜合戰力</span></div>
+          <div class="metric"><div class="metric-top"><span>信任建立</span><span>92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>需求洞察</span><span>84%</span></div><div class="bar"><i style="width:84%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>成交推進</span><span>88%</span></div><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>異議處理</span><span>79%</span></div><div class="bar"><i style="width:79%"></i></div></div>
+          <div class="dash-note">完成測驗後，你會獲得成交優勢、常見盲點、適合客戶、合作夥伴與下一步練習建議。</div>
+        </div>
+      </div>
+    </div>
+    <div id="how" class="features">
+      <article class="feature"><div class="icon">🎯</div><h3>看見成交優勢</h3><p>辨識你最自然的談判節奏、信任建立方式與推進能力。</p></article>
+      <article class="feature"><div class="icon">🧭</div><h3>找到卡關環節</h3><p>了解你容易在哪個成交階段失速，以及該如何補強。</p></article>
+      <article class="feature"><div class="icon">🤝</div><h3>匹配客戶類型</h3><p>找出你最適合服務的客戶，以及容易產生摩擦的對象。</p></article>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="quiz-wrap">
+      <div class="quiz-top"><strong id="qCount">第 1 題／共 16 題</strong><span id="qDim">成交情境</span></div>
+      <div class="progress"><i id="progressBar"></i></div>
+      <div class="question-card">
+        <div class="q-kicker">業務情境判斷</div>
+        <h2 id="questionText"></h2>
+        <div id="options" class="options"></div>
+        <div class="quiz-actions"><button class="back" onclick="prevQuestion()">上一題</button><button id="nextBtn" class="next" onclick="nextQuestion()" disabled>下一題</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="view">
+    <div class="result-head">
+      <div>
+        <span class="result-badge">你的成交人格</span>
+        <div id="resultCode" class="result-code"></div>
+        <div id="resultName" class="result-name"></div>
+        <p id="resultDesc" class="result-desc"></p>
+        <div class="share-row"><button class="share-line" onclick="shareLine()">分享到 LINE</button><button class="restart" onclick="restartQuiz()">重新測驗</button></div>
+      </div>
+      <div class="chart-box"><canvas id="radar" width="420" height="420"></canvas></div>
+    </div>
+    <div class="result-grid">
+      <article class="result-card"><h3>你的成交優勢</h3><ul id="strengths"></ul></article>
+      <article class="result-card"><h3>容易踩雷的地方</h3><ul id="risks"></ul></article>
+      <article class="result-card"><h3>適合成交的客戶</h3><p id="clients"></p></article>
+      <article class="result-card"><h3>本週成長任務</h3><p id="mission"></p></article>
+    </div>
+  </section>
+</main>
+<footer>© 2026 成交人格研究所｜本測驗用於自我探索與業務訓練，非心理診斷。</footer>
+<script>
+const questions=[
+ {d:'EI',q:'第一次接觸陌生客戶時，你通常會？',a:['主動開場，快速建立互動','先觀察對方，再決定切入方式']},
+ {d:'SN',q:'客戶需求還很模糊時，你比較傾向？',a:['先確認具體現況與條件','先理解他真正想達成的結果']},
+ {d:'TF',q:'客戶情緒明顯不安時，你會先？',a:['釐清問題與可行方案','接住情緒，讓他感到被理解']},
+ {d:'JP',q:'面對一個重要客戶，你習慣？',a:['先規劃完整追蹤節奏','依對方反應彈性調整']},
+ {d:'EI',q:'會議冷場時，你通常？',a:['主動丟問題，把氣氛帶起來','先讓對方思考，再精準補一句']},
+ {d:'SN',q:'介紹產品時，你比較常？',a:['說明規格、流程與實際案例','描繪使用後的改變與未來情境']},
+ {d:'TF',q:'客戶說「太貴了」時，你第一反應是？',a:['重新拆解價值與投資回報','先理解他對價格的壓力與顧慮']},
+ {d:'JP',q:'同時有多位客戶要追蹤時，你會？',a:['排定優先級與明確時間表','根據當天狀況靈活處理']},
+ {d:'EI',q:'成交機會出現時，你比較容易？',a:['直接提出下一步與成交邀請','再多確認一次，避免給壓力']},
+ {d:'SN',q:'判斷客戶是否有機會成交，你更相信？',a:['對方說出的條件與行為訊號','整體氛圍與未說出口的意圖']},
+ {d:'TF',q:'團隊對你的提案有意見時，你會？',a:['聚焦邏輯與結果，直接討論','先顧及關係，再整合觀點']},
+ {d:'JP',q:'客戶臨時改變需求時，你通常？',a:['重新確認範圍與規則','快速調整方案，邊做邊修']},
+ {d:'EI',q:'經營長期客戶關係時，你偏好？',a:['保持高頻互動與主動聯繫','在重要節點提供高品質回應']},
+ {d:'SN',q:'學習一套新話術時，你會先？',a:['照流程實際練習與修正','先理解背後原理再變化運用']},
+ {d:'TF',q:'客戶做了你不認同的決定時，你會？',a:['坦白指出風險與最理性選項','尊重感受，換個方式慢慢引導']},
+ {d:'JP',q:'一場銷售對話結束前，你通常？',a:['明確確認下一步、時間與責任','保留空間，等待對方主動回覆']}
+];
+const profiles={
+ ESTJ:{n:'戰略指揮官',d:'目標清楚、推進果斷，擅長把複雜局面整理成可執行的成交路徑。',s:['節奏掌控強','敢於提出成交邀請','能快速整合資源'],r:['容易讓客戶感到壓力','可能過早進入結論'],c:'重視效率、決策速度快、希望看到明確方案的客戶。',m:'本週每次提出方案前，多問一句：「你現在最在意的是哪一點？」'},
+ ENTJ:{n:'開拓統帥',d:'擅長看見機會、規劃大局並帶領客戶往更高價值的方向前進。',s:['商業敏銳度高','擅長高價值提案','談判有氣勢'],r:['可能忽略細節','容易低估客戶的不安'],c:'有企圖心、重視成長與長期效益的客戶。',m:'本週刻意把一個大提案拆成三個小承諾，降低客戶決策壓力。'},
+ ENFJ:{n:'信任引導者',d:'很會讀懂人、建立關係，能讓客戶感到被理解並願意跟著你前進。',s:['信任建立快','善於激勵客戶','關係經營穩定'],r:['容易過度照顧感受','不容易直接收單'],c:'重視感受、需要被理解與陪伴決策的客戶。',m:'本週每次相談結束前，練習用一句話明確確認下一步。'},
+ ENFP:{n:'熱情開拓者',d:'創意、感染力與人際連結是你的武器，特別擅長打開新市場與新關係。',s:['氣氛帶動力強','創意提案多','容易快速拉近距離'],r:['追蹤節奏不穩','可能承諾太快'],c:'喜歡新鮮感、重視可能性與互動感的客戶。',m:'本週建立一份固定追蹤清單，每天只完成三個最重要的回訪。'},
+ ESTP:{n:'現場成交王',d:'反應快、敢互動、善於即時判斷，是最能把握現場機會的成交型人格。',s:['臨場反應快','敢於處理異議','擅長快速成交'],r:['可能忽略長期關係','容易過度依賴直覺'],c:'講求速度、喜歡直接體驗與立即回饋的客戶。',m:'本週每次成交後，補做一次售後關懷，強化長期關係。'},
+ ESFJ:{n:'關係經營家',d:'可靠、熱心、重視承諾，特別擅長熟客經營與口碑轉介紹。',s:['服務感強','維繫關係細膩','客戶黏著度高'],r:['不容易拒絕客戶','可能忽略自己的節奏'],c:'重視穩定、服務與熟悉感的客戶。',m:'本週為客戶設定清楚邊界，避免所有要求都立即答應。'},
+ ESFP:{n:'魅力連結者',d:'自然、有親和力，能快速創造好感與互動，是社交型成交高手。',s:['親和力高','擅長現場互動','容易形成口碑'],r:['細節追蹤不足','容易被氣氛影響判斷'],c:'喜歡互動、重視感受與體驗的客戶。',m:'本週每次談完立即記錄三件事：需求、顧慮、下一步。'},
+ ENTP:{n:'創新談判家',d:'喜歡挑戰框架，擅長用不同角度打開僵局，適合複雜與創新型成交。',s:['解題能力強','善於反向思考','談判創意高'],r:['可能辯論過頭','容易忽略執行細節'],c:'聰明、喜歡比較、願意討論新可能的客戶。',m:'本週少說一個觀點，多確認一次客戶真正想解決的問題。'},
+ ISTJ:{n:'流程守門人',d:'穩定、精準、重視承諾，能用可靠流程讓客戶安心做決定。',s:['細節可靠','執行穩定','風險意識高'],r:['變通速度較慢','可能表達過於保守'],c:'重視規格、證據與穩定性的客戶。',m:'本週在每份正式說明之外，再補一個簡單易懂的生活化比喻。'},
+ INTJ:{n:'策略軍師',d:'洞察強、思考深，擅長建立長期策略與高邏輯的成交設計。',s:['策略規劃強','善於洞察本質','適合複雜銷售'],r:['可能顯得距離感','容易想得比說得多'],c:'理性、重視專業與長期價值的客戶。',m:'本週把一個複雜分析濃縮成三句話，練習更快讓客戶聽懂。'},
+ INFJ:{n:'洞察顧問',d:'能聽懂客戶沒說出口的需求，擅長顧問式銷售與深度信任。',s:['洞察細膩','同理心強','適合長期顧問關係'],r:['容易想太多','收單時可能不夠果斷'],c:'需要深度理解、重視價值觀與信任感的客戶。',m:'本週每次確認需求後，直接提出一個最適合的方案，不再同時給太多選項。'},
+ INFP:{n:'價值共鳴者',d:'真誠、重視意義，最能透過價值觀與故事建立深層連結。',s:['真誠有感染力','故事表達好','容易建立忠誠關係'],r:['害怕過度推進','容易受拒絕影響'],c:'重視理念、品牌故事與真實感的客戶。',m:'本週把成交邀請改成「下一步建議」，降低自己的心理負擔。'},
+ ISTP:{n:'冷靜解題者',d:'不喜歡花俏推銷，擅長直接看問題、給解法，特別適合理性客戶。',s:['問題判斷準','處理危機冷靜','說話直接有效'],r:['互動溫度較低','不常主動追蹤'],c:'重效率、想快速解決問題的客戶。',m:'本週每次給完解法後，再補一句關心對方感受的話。'},
+ ISFJ:{n:'安心守護者',d:'細心、可靠，會記得客戶在意的小事，適合長期服務與高信任成交。',s:['服務細緻','耐心高','售後能力強'],r:['不善於拒絕','容易低估自身價值'],c:'重視安全感、穩定與被照顧感的客戶。',m:'本週練習更明確說出你的專業價值與方案價格。'},
+ ISFP:{n:'溫度體驗家',d:'自然不壓迫，擅長透過真實體驗與美感建立信任。',s:['互動舒服','體驗感強','容易形成自然信任'],r:['推進力不足','不喜歡談價格'],c:'重視感受、品質與個人化體驗的客戶。',m:'本週在介紹體驗後，主動加上一個具體成交選項。'},
+ INTP:{n:'邏輯分析師',d:'善於拆解資訊、比較選項與建立判斷模型，適合理性與技術型銷售。',s:['分析精準','資料整合強','能處理高難度問題'],r:['資訊可能給太多','互動節奏較冷'],c:'喜歡研究、比較規格與自行判斷的客戶。',m:'本週每次說明最多只給三個重點，避免資訊超載。'}
+};
+let idx=0,answers=Array(questions.length).fill(null),scores={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function showHome(){show('home')}
+function startQuiz(){idx=0;answers=Array(questions.length).fill(null);scores={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};show('quiz');renderQuestion()}
+function renderQuestion(){const item=questions[idx];$('qCount').textContent=`第 ${idx+1} 題／共 ${questions.length} 題`;$('qDim').textContent='成交情境';$('progressBar').style.width=`${((idx+1)/questions.length)*100}%`;$('questionText').textContent=item.q;$('options').innerHTML='';item.a.forEach((txt,i)=>{const b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=txt;b.onclick=()=>{answers[idx]=i;renderQuestion()};$('options').appendChild(b)});$('nextBtn').disabled=answers[idx]===null;$('nextBtn').textContent=idx===questions.length-1?'查看結果':'下一題'}
+function prevQuestion(){if(idx>0){idx--;renderQuestion()}}
+function nextQuestion(){if(answers[idx]===null)return;if(idx<questions.length-1){idx++;renderQuestion()}else calculate()}
+function calculate(){scores={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};questions.forEach((q,i)=>{const [a,b]=q.d.split('');scores[answers[i]===0?a:b]++});const code=(scores.E>=scores.I?'E':'I')+(scores.S>=scores.N?'S':'N')+(scores.T>=scores.F?'T':'F')+(scores.J>=scores.P?'J':'P');showResult(code)}
+function showResult(code){const p=profiles[code]||profiles.ESTJ;$('resultCode').textContent=code;$('resultName').textContent=p.n;$('resultDesc').textContent=p.d;$('strengths').innerHTML=p.s.map(x=>`<li>${x}</li>`).join('');$('risks').innerHTML=p.r.map(x=>`<li>${x}</li>`).join('');$('clients').textContent=p.c;$('mission').textContent=p.m;show('result');drawRadar(code)}
+function drawRadar(code){const c=$('radar'),ctx=c.getContext('2d');const W=c.width,H=c.height,cx=W/2,cy=H/2,R=145;ctx.clearRect(0,0,W,H);const labels=['信任建立','需求洞察','價值表達','異議處理','成交推進','關係經營'];const seed=[scores.F+scores.E,scores.N+scores.I,scores.T+scores.S,scores.T+scores.P,scores.E+scores.J,scores.F+scores.J];const vals=seed.map(v=>Math.max(55,Math.min(96,55+v*5)));ctx.strokeStyle='rgba(255,255,255,.22)';ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='14px sans-serif';for(let l=1;l<=5;l++){ctx.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3,x=cx+Math.cos(a)*R*l/5,y=cy+Math.sin(a)*R*l/5;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke()}for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);ctx.stroke();const tx=cx+Math.cos(a)*(R+30),ty=cy+Math.sin(a)*(R+30);ctx.textAlign=Math.cos(a)>.3?'left':Math.cos(a)<-.3?'right':'center';ctx.textBaseline=Math.sin(a)>.3?'top':Math.sin(a)<-.3?'bottom':'middle';ctx.fillText(labels[i],tx,ty)}ctx.beginPath();vals.forEach((v,i)=>{const a=-Math.PI/2+i*Math.PI/3,r=R*v/100,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle='rgba(67,215,197,.28)';ctx.fill();ctx.strokeStyle='#43d7c5';ctx.lineWidth=3;ctx.stroke();vals.forEach((v,i)=>{const a=-Math.PI/2+i*Math.PI/3,r=R*v/100;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5,0,Math.PI*2);ctx.fillStyle='#ffab5c';ctx.fill()})}
+function shareLine(){const text=`我的成交人格是「${$('resultName').textContent}」(${ $('resultCode').textContent })！你也來測測看：${location.href}`;window.open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(text),'_blank')}
+function restartQuiz(){startQuiz()}
+</script>
+</body>
+</html>
