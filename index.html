@@ -183,8 +183,23 @@ function nextQuestion(){if(answers[idx]===null)return;if(idx<questions.length-1)
 function calculate(){scores={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};questions.forEach((q,i)=>{const [a,b]=q.d.split('');scores[answers[i]===0?a:b]++});const code=(scores.E>=scores.I?'E':'I')+(scores.S>=scores.N?'S':'N')+(scores.T>=scores.F?'T':'F')+(scores.J>=scores.P?'J':'P');showResult(code)}
 function showResult(code){const p=profiles[code]||profiles.ESTJ;$('resultCode').textContent=code;$('resultName').textContent=p.n;$('resultDesc').textContent=p.d;$('strengths').innerHTML=p.s.map(x=>`<li>${x}</li>`).join('');$('risks').innerHTML=p.r.map(x=>`<li>${x}</li>`).join('');$('clients').textContent=p.c;$('mission').textContent=p.m;show('result');drawRadar(code)}
 function drawRadar(code){const c=$('radar'),ctx=c.getContext('2d');const W=c.width,H=c.height,cx=W/2,cy=H/2,R=145;ctx.clearRect(0,0,W,H);const labels=['信任建立','需求洞察','價值表達','異議處理','成交推進','關係經營'];const seed=[scores.F+scores.E,scores.N+scores.I,scores.T+scores.S,scores.T+scores.P,scores.E+scores.J,scores.F+scores.J];const vals=seed.map(v=>Math.max(55,Math.min(96,55+v*5)));ctx.strokeStyle='rgba(255,255,255,.22)';ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='14px sans-serif';for(let l=1;l<=5;l++){ctx.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3,x=cx+Math.cos(a)*R*l/5,y=cy+Math.sin(a)*R*l/5;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke()}for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);ctx.stroke();const tx=cx+Math.cos(a)*(R+30),ty=cy+Math.sin(a)*(R+30);ctx.textAlign=Math.cos(a)>.3?'left':Math.cos(a)<-.3?'right':'center';ctx.textBaseline=Math.sin(a)>.3?'top':Math.sin(a)<-.3?'bottom':'middle';ctx.fillText(labels[i],tx,ty)}ctx.beginPath();vals.forEach((v,i)=>{const a=-Math.PI/2+i*Math.PI/3,r=R*v/100,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle='rgba(67,215,197,.28)';ctx.fill();ctx.strokeStyle='#43d7c5';ctx.lineWidth=3;ctx.stroke();vals.forEach((v,i)=>{const a=-Math.PI/2+i*Math.PI/3,r=R*v/100;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5,0,Math.PI*2);ctx.fillStyle='#ffab5c';ctx.fill()})}
-function shareLine(){const text=`我的成交人格是「${$('resultName').textContent}」(${ $('resultCode').textContent })！你也來測測看：${location.href}`;window.open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(text),'_blank')}
-function restartQuiz(){startQuiz()}
+function shareLine(){
+  const name = $('resultName').textContent;
+  const code = $('resultCode').textContent;
+  const desc = $('resultDesc').textContent;
+
+  const text = `我的成交人格是「${name}」${code} 🎯
+
+${desc}
+
+你也來測測你的成交人格👇
+https://siyu34034-hub.github.io/sales-personality/`;
+
+  window.open(
+    'https://line.me/R/msg/text/?' + encodeURIComponent(text),
+    '_blank'
+  );
+}
 </script>
 </body>
 </html>
